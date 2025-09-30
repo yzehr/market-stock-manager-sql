@@ -61,9 +61,49 @@ def insert_into_table(cursor):
     market_stock(category,product_name,product_price,date,quantity)
      VALUES (?,?,?,?,?)''',product_list)
 
-def update_process(conn,cursor):
+def display_table(conn,cursor):
+    while True:
+      answer=input('''Yapmak istediğiniz işlemi seçiniz: \n
+        1-Ürün silmek için '0' \n
+        2-Stok güncellemek için '1' \n
+        3-Çıkmak için 'Enter'a' basın  \n  
+         ''')
+      if answer == "":
+        break
+      elif answer == "0":
+        pass
+      elif answer == "1":
+          pass
 
+      else:
+        print("Yanlış bir tuşa bastınız lütfen tekrar deneyiniz. ")
+        answer = input()
+
+
+
+
+def change(conn,cursor):
     pass
+def update_process(conn,cursor):
+    while True:
+        answer = input('''Yapmak istediğiniz işlemi seçiniz: \n
+        1-Tablo görüntülemek için '0' \n
+        2-Stok güncellemek için '1' \n
+        3-Çıkmak için 'Enter'a' basın  \n
+         
+         ''')
+
+        if answer == "":  # kullanıcı Enter'a bastıysa
+            print("Programdan çıkılıyor...")
+            break
+        elif answer == "0":
+            display_table(conn,cursor)
+        elif answer == "1":
+            change(conn,cursor)
+
+        else:
+            print("Yanlış bir tuşa bastınız lütfen tekrar deneyiniz. ")
+            answer=input()
 
 
 def main():
