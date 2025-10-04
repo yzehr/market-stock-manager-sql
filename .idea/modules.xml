@@ -2,6 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/../PyCharm Projeler/.idea/PyCharm Projeler.iml" filepath="$PROJECT_DIR$/../PyCharm Projeler/.idea/PyCharm Projeler.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/Python-Sql Project1.iml" filepath="$PROJECT_DIR$/.idea/Python-Sql Project1.iml" />
     </modules>
   </component>
