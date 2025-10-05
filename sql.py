@@ -71,58 +71,63 @@ def new_product(conn, cursor):
     category = input("kategori giriniz ")
     name = input("ad giriniz ")
     price = int(input("fiyat giriniz "))
-    date = input("date giriniz ")
+    date = input("date giriniz (year-month-day)")
     quantity =int( input("miktar giriniz "))
     cursor.execute('''INSERT INTO 
-     market_stock(category,product_name,product_price,date,quantity) VALUES ''',
+     market_stock(category,product_name,product_price,date,quantity) VALUES  (?, ?, ?, ?, ?)''',
                    (category, name, price, date, quantity))
     conn.commit()
 
 def delete_product(conn,cursor):
-    silinecek_urun_id=int(input("ürün giriniz "))
+    silinecek_urun_id=int(input("silmek istediğiniz ürün id :  "))
     cursor.execute("DELETE FROM market_stock WHERE id=?",(silinecek_urun_id,))
     conn.commit()
     print("product deleted from the table")
 
 def update(conn,cursor):
+    id2 = int(input("hangi id deki urun değiştirilecek  "))
     while True:
         answer = input('''Yapmak istediğiniz işlemi seçiniz: \n
-           1-Ürün id değişikliği için '0' \n
-           2-Kategori değişikliği '1' \n
-           3-Ürün isim değişikliği için '2' \n
-           4-Fiyat değişiklik yapmak için '3'\n
-           5-date değişiklik yapmak için '4'\n
-           6-stok  güncellemesi '5'\n
-           7-Çıkmak için 'Enter'a' basın  \n  
+           1-Kategori değişikliği '0' \n
+           2-Ürün isim değişikliği için '1' \n
+           3-Fiyat değişiklik yapmak için '2'\n
+           4-date değişiklik yapmak için '3'\n
+           5-stok  güncellemesi '4'\n
+           6-Çıkmak için 'Enter'a' basın  \n  
             ''')
-        id2 = int(input("hangi id deki urun değiştirilecek  "))
+
         if answer == "":
             break
+
         elif answer == "0":
-            new_id = int(input("hangi değiştirilecek  "))
-            cursor.execute("UPDATE market_stock SET id=? WHERE id=?", (new_id, id2))
+            category = input("yeni kategori:  ")
+            cursor.execute("UPDATE market_stock SET category=? WHERE id=?",(category, id2))
 
         elif answer == "1":
-            category = input("hangi değiştirilecek  ")
-            cursor.execute("UPDATE market_stock SET category=? WHERE id=?",(category, id2))
+
+            name = input("yeni isim:  ")
+            cursor.execute("UPDATE market_stock SET product_name=? WHERE id=?",(name, id2))
+
         elif answer == "2":
 
-            name = input("hangi değiştirilecek  ")
-            cursor.execute("UPDATE market_stock SET product_name=? WHERE id=?",(name, id2))
-        elif answer == "3":
-
-            price = int(input("hangi değiştirilecek  "))
+            price = int(input("yeni fiyat:"))
             cursor.execute("UPDATE market_stock SET product_price=? WHERE id=?",(price, id2))
-        elif answer == "4":
-            date = input("hangi değiştirilecek  ")
+
+        elif answer == "3":
+            date = input("güncel tarih:  ")
             cursor.execute("UPDATE market_stock SET date=? WHERE id=?",(date, id2))
-        elif answer == "5":
+
+        elif answer == "4":
             quantity = int(input("miktar:  "))
             cursor.execute("UPDATE market_stock SET quantity=? WHERE id=?",(quantity, id2))
+
         else:
             print("Yanlış bir tuşa bastınız lütfen tekrar deneyiniz. ")
             answer = input()
-        conn.commit()
+
+
+    conn.commit()
+    print("product updated from the table")
 
 
 
@@ -133,12 +138,14 @@ def update_process(conn, cursor):
         1-Ürün Sil
         2-Ürün Ekle
         3-Ürün Güncelle
-        Çıkmak için Enter'a basın: ''')
+        Çıkmak için çift Enter'a basın: ''')
 
         if answer == "":
             break
         elif answer == "0":
             display_table(cursor)
+
+
         elif answer == "1":
             delete_product(conn, cursor)
         elif answer == "2":
@@ -147,6 +154,8 @@ def update_process(conn, cursor):
             update(conn, cursor)
         else:
             print("Yanlış bir tuşa bastınız.")
+
+
 
 def main():
     conn,cursor=create_database()
